@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Study Plan - AI Study Pal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Your Personalized Study Plan</h1>
+            <p>Created just for you, {{ subject }} learner!</p>
+        </header>
+
+        <main>
+            <!-- Motivational Feedback -->
+            <div class="feedback-banner">
+                <p class="feedback-text">{{ feedback }}</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">📖</span>
+                    <span class="stat-label">Subject</span>
+                    <span class="stat-value">{{ subject }}</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">⏰</span>
+                    <span class="stat-label">Weekly Hours</span>
+                    <span class="stat-value">{{ study_hours }}</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🎯</span>
+                    <span class="stat-label">Goal</span>
+                    <span class="stat-value">{{ study_plan.goal }}</span>
+                </div>
+            </div>
+
+            <!-- Results Grid -->
+            <div class="results-grid">
+                <!-- Study Plan Card -->
+                <div class="card">
+                    <h3>📅 Your Study Schedule</h3>
+                    <div class="study-plan">
+                        {% for day in study_plan.daily_schedule %}
+                        <div class="study-plan-item">
+                            <span class="day">{{ day.day }}</span>
+                            <span class="hours">{{ day.hours }} hours</span>
+                            <p><strong>Topic:</strong> {{ day.topic }}</p>
+                            <p><strong>Activities:</strong></p>
+                            <ul>
+                                {% for activity in day.activities %}
+                                <li>{{ activity }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Quiz Card -->
+                <div class="card" id="quizContainer">
+                    <h3>❓ Practice Quiz</h3>
+                    <p class="quiz-info">Test your knowledge with these questions!</p>
+                    {% for question in quiz %}
+                    <div class="quiz-question">
+                        <p>{{ loop.index }}. {{ question.question }}</p>
+                        <div class="quiz-options">
+                            {% for option in question.options %}
+                            <label>
+                                <input type="radio" name="q{{ loop.parent.loop.index }}" value="{{ option }}">
+                                {{ option }}
+                            </label><br>
+                            {% endfor %}
+                        </div>
+                        <span class="difficulty-badge {{ question.difficulty|lower }}">{{ question.difficulty }}</span>
+                    </div>
+                    {% endfor %}
+                    <button class="btn btn-secondary" onclick="showAlert('Practice makes perfect! Keep studying!', 'success')">
+                        Check Answers
+                    </button>
+                </div>
+
+                <!-- Summary Card -->
+                <div class="card">
+                    <h3>📝 Topic Summary</h3>
+                    <div class="summary-content">
+                        <p>{{ summary }}</p>
+                    </div>
+                </div>
+
+                <!-- Study Tips Card -->
+                <div class="card">
+                    <h3>💡 Study Tips</h3>
+                    <div class="tips-list">
+                        {% for tip in study_tips %}
+                        <div class="tip-item">{{ tip }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Resources Card -->
+                <div class="card">
+                    <h3>🔗 Recommended Resources</h3>
+                    <div class="resources-list">
+                        {% for resource in resources %}
+                        <div class="resource-item">
+                            <span class="resource-title">{{ resource.title }}</span>
+                            <span class="resource-type">{{ resource.type }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Visualization Card -->
+                <div class="card">
+                    <h3>📊 Subject Distribution</h3>
+                    <div class="visualization">
+                        <img src="{{ viz_path }}" alt="Subject Distribution">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Download Section -->
+            <div class="download-section">
+                <h3>⬇️ Download Your Study Schedule</h3>
+                <p>Save your personalized study plan for offline access</p>
+                <a href="{{ url_for('download_file', filename=schedule_file) }}" class="btn btn-success" download>
+                    Download CSV Schedule
+                </a>
+            </div>
+
+            <!-- Timer Section -->
+            <div class="timer-section card">
+                <h3>⏱️ Study Timer</h3>
+                <div class="timer-display" id="timerDisplay">00:00:00</div>
+                <div class="timer-controls">
+                    <button class="btn btn-secondary" id="startTimer">Start</button>
+                    <button class="btn btn-secondary" id="pauseTimer">Pause</button>
+                    <button class="btn btn-secondary" id="resetTimer">Reset</button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="window.print()">🖨️ Print Plan</button>
+                <button class="btn btn-secondary" onclick="shareStudyPlan()">📤 Share Plan</button>
+                <a href="/" class="btn btn-primary">🔄 Create New Plan</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 AI Study Pal - Keep Learning! 🌟</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
